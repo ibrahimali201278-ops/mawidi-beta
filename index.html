@@ -37,14 +37,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#16305a">
+  <style>
+    .dep-method-btn { flex: 1 1 0; min-height: 44px; padding: 8px 6px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; color: #334155; font-size: 13px; font-weight: 800; text-align: center; }
+    .dep-method-btn.is-on { background: #16305a; border-color: #16305a; color: #fff; }
+    body:not(.staff-mode):not(.staff-merged-wizard) .dep-staff-only { display: none !important; }
+    body.staff-mode .dep-patient-only, body.staff-merged-wizard .dep-patient-only { display: none !important; }
+    label.dep-staff-only { display: flex; }
+    #almasaDepositBox.dep-off { display: none !important; }
+    body.mawidi-guest:not(.staff-mode) #homeLogoutBtn, body.mawidi-guest:not(.staff-mode) #patientLogoutBtn { display: none !important; }
+  </style>
   <!-- إعدادات النسخة التجريبية: رابط الشيت بيتغير من config.js بس -->
   <script src="./config.js"></script>
-  <script>window.MAWIDI_CONFIG = Object.assign({ apiUrl: '', whatsapp: '', beta: true }, window.MAWIDI_CONFIG || {});</script>
+  <script>window.MAWIDI_CONFIG = Object.assign({ apiUrl: '', whatsapp: '', instapay: '', vodafoneCash: '', depositAmount: 200, beta: true }, window.MAWIDI_CONFIG || {});</script>
   <link rel="icon" type="image/png" href="./icon-192.png?v=364">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>موعدي (Beta 10) | مركز الماسة للأشعة</title>
+  <title>موعدي (Beta 12) | مركز الماسة للأشعة</title>
   <meta name="description" content="احجز فحصك بسهولة وتابع مواعيدك واكسب نقاط المكافآت في مركز الماسة للأشعة.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
@@ -1409,8 +1418,6 @@
         text-decoration-thickness: 1.5px !important;
       }
       /* Hide optional patient deposit card & waitlist prompt for staff/admin */
-      body.staff-mode #almasaDepositBox,
-      body.staff-merged-wizard #almasaDepositBox,
       body.staff-mode #almasaWaitlistTriggerWrap,
       body.staff-merged-wizard #almasaWaitlistTriggerWrap {
         display: none !important;
@@ -3793,43 +3800,34 @@
                 <textarea id="customerNotes" rows="1" placeholder="صبغة / بدون صبغة أو ملاحظات الطبيب..." class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-none bg-slate-50/40"></textarea>
               </div>
 
-              <!-- v344: Free BookLnk-style Optional Deposit Card (InstaPay / Vodafone Cash) -->
-              <div id="almasaDepositBox" class="rounded-2xl border border-brand-200/80 bg-gradient-to-br from-brand-50/70 to-white p-3 space-y-2">
+              <!-- العربون: إجباري للعميل، واختيارات أوسع للسكرتارية -->
+              <div id="almasaDepositBox" class="rounded-2xl border border-brand-200/80 bg-gradient-to-br from-brand-50/70 to-white p-3 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11.5px] font-extrabold text-brand-900 flex items-center gap-1.5">
-                    <i data-lucide="wallet" class="w-3.5 h-3.5 text-brand-600"></i>
-                    تأكيد الحجز بعربون (اختياري)
+                  <span class="text-sm font-extrabold text-brand-900 flex items-center gap-1.5">
+                    <i data-lucide="wallet" class="w-4 h-4 text-brand-600"></i>
+                    <span><span id="depositTitle">تأكيد الحجز بعربون</span> <span class="dep-patient-only text-rose-600">*</span></span>
                   </span>
-                  <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">إلغاء مجاني</span>
                 </div>
-                <div class="grid grid-cols-3 gap-1.5" id="depositMethodRadios">
-                  <button type="button" data-dep-method="center" class="dep-method-btn py-2 px-1.5 rounded-xl border border-brand-700 bg-brand-700 text-white text-[11px] font-extrabold transition text-center">الدفع بالمركز</button>
-                  <button type="button" data-dep-method="instapay" class="dep-method-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-bold hover:border-brand-400 transition text-center">InstaPay</button>
-                  <button type="button" data-dep-method="vodafone" class="dep-method-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-bold hover:border-brand-400 transition text-center">فودافون كاش</button>
+                <div class="flex gap-2" id="depositMethodRadios">
+                  <button type="button" data-dep-method="center" class="dep-method-btn dep-staff-only">الدفع بالمركز</button>
+                  <button type="button" data-dep-method="instapay" class="dep-method-btn">InstaPay</button>
+                  <button type="button" data-dep-method="vodafone" class="dep-method-btn">فودافون كاش</button>
                 </div>
-                <div id="depositDetailsWrap" class="hidden space-y-1.5 pt-1">
-                  <p id="depositHintText" class="text-[11px] font-bold text-brand-800 bg-white border border-brand-100 rounded-xl px-2.5 py-1.5 leading-relaxed"></p>
-                  <input type="text" id="depositRefInput" placeholder="رقم المحول منه أو مرجع التحويل (اختياري)" class="w-full border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-bold bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <label class="dep-staff-only items-center gap-2 text-sm font-bold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="staffFreeCancel" class="w-4 h-4 accent-emerald-600"> إلغاء مجاني للحجز ده
+                </label>
+                <div id="depositDetailsWrap" class="hidden space-y-2">
+                  <p id="depositHintText" class="text-xs font-bold text-brand-800 bg-white border border-brand-100 rounded-xl px-3 py-2 leading-relaxed"></p>
+                  <input type="text" id="depositRefInput" dir="auto" maxlength="60" autocomplete="off" placeholder="الرقم اللي حوّلت منه أو رقم العملية" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
-                                <!-- v395_beta: Dynamic Deposit Breakdown Card -->
-                <div id="betaDepositBreakdown" class="rounded-xl bg-white border border-brand-100 p-2.5 space-y-1.5 text-[11px]">
+                <div class="dep-patient-only rounded-xl bg-white border border-brand-100 p-3 space-y-1.5 text-xs">
                   <div class="flex items-center justify-between">
-                    <span class="font-bold text-slate-600">إجمالي الفحوصات المقدّر</span>
-                    <span id="betaDepTotalVal" class="font-extrabold text-slate-900">يُحدد حسب الفحص</span>
+                    <span class="font-bold text-brand-800">العربون المطلوب دلوقتي</span>
+                    <span id="betaDepNowVal" class="font-extrabold text-brand-700 text-sm"></span>
                   </div>
-                  <div class="flex items-center justify-between">
-                    <span class="font-bold text-brand-800">العربون المطلوب الآن</span>
-                    <span id="betaDepNowVal" class="font-extrabold text-brand-700">0 ج.م (الدفع بالمركز)</span>
-                  </div>
-                  <div class="flex items-center justify-between pt-1 border-t border-slate-100">
-                    <span class="font-bold text-slate-600">الباقي عند الحضور بالمركز</span>
-                    <span id="betaDepRemainVal" class="font-extrabold text-emerald-700">—</span>
-                  </div>
-                  <div class="flex flex-wrap items-center justify-between gap-1 pt-1">
-                    <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">✓ يخصم العربون بالكامل من التكلفة عند الحضور</span>
-                    <span class="text-[10px] font-bold text-slate-500">تعديل أو إلغاء مجاني قبل الميعاد بـ 24 ساعة</span>
-                  </div>
+                  <p class="font-bold text-slate-600">العربون بيتخصم بالكامل من سعر الفحص، والباقي عند الحضور.</p>
                 </div>
+                <p id="depositError" role="alert" class="hidden text-xs font-extrabold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
                 <input type="hidden" id="depositMethodValue" value="center">
               </div>
             </div>
@@ -6876,26 +6874,26 @@
         const dateEl = document.getElementById('bookingDate');
         if (!row || !dateEl) return;
         const dayNames = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-        const order = [6, 0, 1, 2, 3, 4, 5]; // السبت -> الجمعة
+        const monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+        // الأيام بترتيب التاريخ، والصف بيتحرك مع اليوم المختار. أول ما ندخل شهر جديد الصف يبدأ من يوم 1
         const now = new Date();
-        const curVal = dateEl.value || '';
-        let selectedWeekday = -1;
-        if (curVal) {
-          const parts = curVal.split('-').map(Number);
-          if (parts.length === 3 && !parts.some(isNaN)) {
-            selectedWeekday = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
-          }
-        }
-        const items = order.map(w => {
-          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-          d.setDate(d.getDate() + ((w - d.getDay() + 7) % 7));
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const p = String(dateEl.value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        let sel = p ? new Date(+p[1], +p[2] - 1, +p[3]) : null;
+        const view = sel && sel >= today ? sel : today;
+        const sameMonth = view.getFullYear() === today.getFullYear() && view.getMonth() === today.getMonth();
+        const anchor = sameMonth ? today : new Date(view.getFullYear(), view.getMonth(), 1);
+        const page = Math.floor(Math.round((view - anchor) / 864e5) / 7);
+        const items = Array.from({ length: 7 }, (_, k) => {
+          const d = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() + page * 7 + k);
+          const w = d.getDay();
           const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          const active = w === selectedWeekday;
+          const active = !!sel && d.getTime() === sel.getTime();
           return `<button type="button" data-chip-date="${iso}" class="almasa-day-card flex-1 min-w-[19%] sm:min-w-0 py-2.5 px-1.5 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-0.5 ${
             active
               ? 'bg-[#16305a] border-[#16305a] text-white shadow-md scale-[1.02]'
               : 'bg-white border-slate-200 text-slate-700 hover:border-[#16305a]/50 hover:bg-slate-50'
-          }"><span class="block text-[10.5px] font-bold leading-tight whitespace-nowrap ${active ? 'text-sky-100' : 'text-slate-500'}">${dayNames[w]}</span><span class="block text-base sm:text-lg font-black leading-none tabular-nums">${d.getDate()}</span></button>`;
+          }"><span class="block text-[10.5px] font-bold leading-tight whitespace-nowrap ${active ? 'text-sky-100' : 'text-slate-500'}">${dayNames[w]}</span><span class="block text-base sm:text-lg font-black leading-none tabular-nums">${d.getDate()}</span><span class="block text-[11px] font-bold leading-tight ${active ? 'text-sky-100' : 'text-slate-500'}">${monthNames[d.getMonth()]}</span></button>`;
         });
         row.innerHTML = items.join('');
         row.querySelectorAll('[data-chip-date]').forEach(btn => {
@@ -8923,6 +8921,7 @@
                   (actor ? `<p class="text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200 rounded-xl px-3 py-1 flex items-center gap-1.5"><i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-700 shrink-0"></i> ${escapeHtml(actLbl || 'إجراء')} بواسطة: <span class="text-brand-800">${escapeHtml(actor)}</span>${actAt ? ` <span class="text-slate-400 font-normal">(${escapeHtml(actAt)})</span>` : ''}</p>` : '');
               })()}
 
+              ${b.status === 'pending' && /\[عربون /.test(b.notes || '') ? `<p class="text-xs font-extrabold text-amber-900 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">${escapeHtml((b.notes.match(/\[(عربون [^\]]*)\]/) || [])[1] || '')} — اتأكدي إنه وصل قبل التأكيد</p>` : ''}
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <button type="button" data-action="confirm" data-id="${escapeHtml(b.id)}" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition ${
                   b.status === 'confirmed'
@@ -9731,7 +9730,7 @@
         for (let i = 0; i < 10; i++) {
           s = s.replaceAll(arabicNums[i], String(i));
         }
-        s = s.replace(/[^\d]/g, '');
+        s = s.replace(/[۰-۹]/g, c => String(c.charCodeAt(0) - 1776)).replace(/[^\d]/g, '');
         if (s.startsWith('0020') && s.length === 14) s = s.slice(3);
         else if (s.startsWith('20') && s.length === 12) s = s.slice(1);
         if (s.length === 10 && /^1[0125]/.test(s)) s = '0' + s;
@@ -12254,6 +12253,23 @@
       });
 
       // Booking form submit
+      // رسالة ثابتة تحت خانة الموبايل بدل رسالة بتختفي
+      window.__mawidiPhoneProblem = (v) => {
+        const d = normalizeEgyptMobile(v);
+        if (!d) return 'اكتب رقم الموبايل.';
+        if (!/^01/.test(d)) return 'رقم الموبايل لازم يبدأ بـ 01.';
+        if (d.length < 11) return `رقم الموبايل ناقص ${d.length === 10 ? 'رقم واحد' : (11 - d.length) + ' أرقام'} (لازم 11 رقم).`;
+        if (d.length > 11) return `رقم الموبايل زايد ${d.length === 12 ? 'رقم واحد' : (d.length - 11) + ' أرقام'} (لازم 11 رقم).`;
+        return /^01[0125]/.test(d) ? '' : 'رقم الموبايل لازم يبدأ بـ 010 أو 011 أو 012 أو 015.';
+      };
+      window.__mawidiShowPhoneError = (msg) => {
+        const inp = document.getElementById('customerPhone');
+        let el = document.getElementById('customerPhoneError');
+        if (!el) { el = document.createElement('p'); el.id = 'customerPhoneError'; el.setAttribute('role', 'alert'); el.className = 'text-xs font-extrabold text-rose-700 mt-1'; inp.insertAdjacentElement('afterend', el); }
+        el.textContent = msg || '';
+      };
+      document.getElementById('customerPhone')?.addEventListener('input', () => window.__mawidiShowPhoneError(''));
+      document.getElementById('customerPhone')?.addEventListener('blur', (e) => { if (e.target.value.trim()) window.__mawidiShowPhoneError(window.__mawidiPhoneProblem(e.target.value)); });
       window.__mawidiSlotsOf = (b) => {
         const hasNoteTimes = __almasaParseNoteSchedules(b.notes).length > 0 || (Array.isArray(b.examSchedules) && b.examSchedules.length > 0);
         if (!b.time && !hasNoteTimes) return [];
@@ -12290,15 +12306,37 @@
         const srv = state.services.find(s => s.id === selectedServiceId);
         const dateVal = bookingDateInput.value;
         const name = document.getElementById('customerName').value.trim();
-        const phone = document.getElementById('customerPhone').value.trim();
+        const phone = normalizeEgyptMobile(document.getElementById('customerPhone').value);
         const rawAge = (document.getElementById('customerAge') ? document.getElementById('customerAge').value : '').trim();
         const ageNum = rawAge ? parseInt(rawAge, 10) : NaN;
         const customerAge = (!Number.isNaN(ageNum) && ageNum >= 0 && ageNum <= 120) ? String(ageNum) : '';
+        const __phMsg = window.__mawidiPhoneProblem(phone);
+        window.__mawidiShowPhoneError(__phMsg);
+        if (__phMsg) {
+          showToast(__phMsg);
+          const __pe = document.getElementById('customerPhone');
+          __pe.scrollIntoView({ behavior: 'smooth', block: 'center' }); __pe.focus();
+          return;
+        }
         const __depM = (document.getElementById('depositMethodValue')?.value || 'center').trim();
-        const __depRef = (document.getElementById('depositRefInput')?.value || '').trim();
-        const __depNote = (__depM === 'instapay')
-          ? ('[عربون InstaPay' + (__depRef ? ': ' + __depRef : '') + ']')
-          : (__depM === 'vodafone' ? ('[عربون فودافون كاش' + (__depRef ? ': ' + __depRef : '') + ']') : '');
+        const __depRef = (document.getElementById('depositRefInput')?.value || '').replace(/[\[\]]/g, '').trim();
+        const __depOnline = __depM === 'instapay' || __depM === 'vodafone';
+        const __depLabel = __depM === 'instapay' ? 'InstaPay' : 'فودافون كاش';
+        const __depAmount = Number(window.MAWIDI_CONFIG.depositAmount) || 200;
+        const __depInsured = !!window.__almasaCorporateBookingMode || document.getElementById('patientPayType')?.value === 'insurance';
+        if (!__isStaffOrAdmin && !__depInsured) {
+          const __depMsg = !__depOnline ? 'اختار طريقة دفع العربون: InstaPay أو فودافون كاش.'
+            : (__depRef.length < 4 ? 'اكتب الرقم اللي حوّلت منه أو رقم العملية.' : '');
+          if (window.__mawidiDepositError) window.__mawidiDepositError(__depMsg);
+          if (__depMsg) {
+            showToast(__depMsg);
+            document.getElementById('almasaDepositBox')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+        }
+        const __depNote = __isStaffOrAdmin
+          ? [__depOnline ? `[دفع ${__depLabel}${__depRef ? ': ' + __depRef : ''}]` : '[الدفع بالمركز]', document.getElementById('staffFreeCancel')?.checked ? '[إلغاء مجاني]' : ''].filter(Boolean).join(' ')
+          : (!__depInsured ? `[عربون ${__depLabel} ${__depAmount} ج.م: ${__depRef}]` : '');
         const rawNotes = [document.getElementById('customerNotes').value.trim(), __depNote].filter(Boolean).join(' — ');
         const staffBirthVal = (document.getElementById('staffBirthDate') ? document.getElementById('staffBirthDate').value : '').trim();
         const staffNidVal = (document.getElementById('staffNationalId') ? document.getElementById('staffNationalId').value : '').replace(/\D/g, '').trim();
@@ -12604,6 +12642,7 @@
           return;
         }
         newBooking.code = __addRes.code;
+        if (window.__mawidiResetDeposit) window.__mawidiResetDeposit();
         if (__addRes.prescriptionUrl) newBooking.prescriptionUrl = __addRes.prescriptionUrl;
         state.bookings.push(newBooking);
         saveState();
@@ -14177,6 +14216,7 @@
         const shouldShowGate = !isStaffMode && !isAuthed && window.__mawidiGateOpen === true;
         if (gateEl) gateEl.classList.toggle('hidden', !shouldShowGate);
         if (patientLogoutBtn) patientLogoutBtn.classList.toggle('hidden', isStaffMode || !isAuthed);
+        document.body.classList.toggle('mawidi-guest', !isStaffMode && !isAuthed);
         document.body.classList.toggle('overflow-hidden', shouldShowGate);
         document.body.classList.toggle('patient-gate-open', shouldShowGate);
         if (isAuthed && !isStaffMode) {
@@ -20268,7 +20308,7 @@
 
         // 8) Payment methods FAQ
         if (/(طرق الدفع|الدفع|فيزا|بطاقه|انستا|فودافون كاش|تحويل بنكي|تقسيط|نقدي|كاش)/.test(q)) {
-          return __setReplyVoice('payment', `<div>عندك الاختيارين: تقدر تحجز <strong>نقدي</strong> أو <strong>بالتعاقد مع شركات التأمين والنقابات</strong>. ولو حابب تسأل عن الدفع الإلكتروني أو نسبة التحمل، ابعتلنا على واتساب المركز من تحت وهنظبطلك كل حاجة.</div>`);
+          return __setReplyVoice('payment', `<div>عندك الاختيارين: تحجز <strong>نقدي بعربون</strong> على InstaPay أو فودافون كاش، أو <strong>بالتعاقد مع شركات التأمين والنقابات</strong>. ولو حابب تسأل عن الدفع الإلكتروني أو نسبة التحمل، ابعتلنا على واتساب المركز من تحت وهنظبطلك كل حاجة.</div>`);
         }
 
         // 9) No prescription guidance (encourages direct in-app booking for Rewards Program + clickable «إزاي أحجز؟» button)
@@ -21440,36 +21480,58 @@
         try { localStorage.setItem(WL_KEY, JSON.stringify(arr.slice(0, 100))); } catch (_) {}
       }
 
-      // 1. Optional Deposit Card (InstaPay / Vodafone Cash)
+      // 1. العربون
       const depBtns = document.querySelectorAll('.dep-method-btn');
       const depVal = document.getElementById('depositMethodValue');
       const depWrap = document.getElementById('depositDetailsWrap');
       const depHint = document.getElementById('depositHintText');
-      if (depBtns.length) {
-        depBtns.forEach(btn => {
-          btn.addEventListener('click', () => {
-            const m = btn.getAttribute('data-dep-method') || 'center';
-            if (depVal) depVal.value = m;
-            depBtns.forEach(b => {
-              const active = b === btn;
-              b.className = active
-                ? 'dep-method-btn py-2 px-1.5 rounded-xl border border-brand-700 bg-brand-700 text-white text-[11px] font-extrabold transition text-center'
-                : 'dep-method-btn py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-[11px] font-bold hover:border-brand-400 transition text-center';
-            });
-            if (depWrap && depHint) {
-              if (m === 'center') {
-                depWrap.classList.add('hidden');
-              } else if (m === 'instapay') {
-                depWrap.classList.remove('hidden');
-                depHint.textContent = 'تقدر تحوّل عربون عبر InstaPay وتبعت الإيصال على واتساب المركز بعد تأكيد الحجز (أو اكتب رقم المرجع هنا).';
-              } else {
-                depWrap.classList.remove('hidden');
-                depHint.textContent = 'تقدر تحوّل عربون عبر فودافون كاش على رقم المركز وتبعت الإيصال على الواتساب (أو اكتب رقم المحفظة المحوّل منها).';
-              }
-            }
-          });
+      const depCfg = window.MAWIDI_CONFIG || {};
+      const depIsStaff = () => document.body.classList.contains('staff-mode') || document.body.classList.contains('staff-merged-wizard');
+      const depPaint = () => {
+        const staff = depIsStaff();
+        const m = (depVal && depVal.value) || 'center';
+        depBtns.forEach(b => {
+          const on = b.getAttribute('data-dep-method') === m && (staff || m !== 'center');
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
-      }
+        const electronic = m === 'instapay' || m === 'vodafone';
+        if (depWrap) depWrap.classList.toggle('hidden', !electronic);
+        const title = document.getElementById('depositTitle');
+        if (title) title.textContent = staff ? 'طريقة الدفع' : 'تأكيد الحجز بعربون';
+        const now = document.getElementById('betaDepNowVal');
+        if (now) now.textContent = `${Number(depCfg.depositAmount) || 200} ج.م`;
+        if (depHint && electronic) {
+          const label = m === 'instapay' ? 'InstaPay' : 'فودافون كاش';
+          const to = String((m === 'instapay' ? depCfg.instapay : depCfg.vodafoneCash) || '').trim();
+          depHint.textContent = staff ? `اكتب رقم العملية بعد ما تتأكد إن مبلغ ${label} وصل.`
+            : depCfg.beta ? `نسخة تجريبية: ماتحوّلش فلوس حقيقية. اكتب أي رقم للتجربة.`
+            : to ? `حوّل ${Number(depCfg.depositAmount) || 200} ج.م على ${label}: ${to}، وبعدها اكتب الرقم اللي حوّلت منه أو رقم العملية.`
+            : `كلّم المركز على واتساب عشان تاخد بيانات التحويل على ${label}.`;
+        }
+        // التعاقد والتأمين من غير عربون
+        const ins = !staff && (window.__almasaCorporateBookingMode || document.getElementById('patientPayType')?.value === 'insurance');
+        document.getElementById('almasaDepositBox')?.classList.toggle('dep-off', !!ins);
+      };
+      const depError = (msg) => {
+        const el = document.getElementById('depositError');
+        if (el) { el.textContent = msg || ''; el.classList.toggle('hidden', !msg); }
+      };
+      depBtns.forEach(btn => btn.addEventListener('click', () => {
+        if (depVal) depVal.value = btn.getAttribute('data-dep-method');
+        depError('');
+        depPaint();
+      }));
+      document.getElementById('depositRefInput')?.addEventListener('input', () => depError(''));
+      window.__mawidiDepositError = depError;
+      window.__mawidiResetDeposit = () => {
+        if (depVal) depVal.value = 'center';
+        ['depositRefInput'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+        const fc = document.getElementById('staffFreeCancel'); if (fc) fc.checked = false;
+        depError(''); depPaint();
+      };
+      depPaint();
+      setInterval(depPaint, 900);
 
       // 2. Patient Waitlist Modal
       const wlModal = document.getElementById('almasaWaitlistModal');
@@ -23932,7 +23994,7 @@
   <!-- Floating Dismissible Beta Badge -->
   <div id="almasaBetaFloatingBadge" dir="rtl" class="fixed bottom-[82px] sm:bottom-4 left-3 z-[65] flex items-center gap-1.5 bg-white/92 text-[#1e3a8a] text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow-[0_6px_18px_rgba(30,58,138,0.12)] border border-[#1e3a8a]/20 backdrop-blur-md">
     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-    <span>نسخة تجريبية Beta 10</span>
+    <span>نسخة تجريبية Beta 12</span>
     <button type="button" onclick="document.getElementById('almasaBetaFloatingBadge').remove()" class="mr-1 text-slate-400 hover:text-[#1e3a8a] leading-none" aria-label="إخفاء">✕</button>
   </div>
 
@@ -24875,58 +24937,6 @@
         });
       });
 
-      // -----------------------------------------------------------------------
-      // FEATURE 6: Upgraded Step-3 Deposit Breakdown Card (Live Price Sync)
-      // -----------------------------------------------------------------------
-      function updateBetaDepositBreakdown() {
-        const totEl = document.getElementById('betaDepTotalVal');
-        const nowEl = document.getElementById('betaDepNowVal');
-        const remEl = document.getElementById('betaDepRemainVal');
-        const method = document.getElementById('depositMethodValue')?.value || 'center';
-        if (!totEl || !nowEl || !remEl) return;
-
-        let total = 0;
-        try {
-          if (typeof getCurrentBookingExams === 'function') {
-            const items = getCurrentBookingExams() || [];
-            total = items.reduce((s, x) => s + (Number(x.price) || 0), 0);
-          }
-        } catch (_) {}
-
-        if (total > 0) {
-          totEl.textContent = `${total.toLocaleString('en-US')} ج.م`;
-          if (method === 'center') {
-            nowEl.textContent = '0 ج.م (الدفع بالمركز)';
-            remEl.textContent = `${total.toLocaleString('en-US')} ج.م`;
-          } else {
-            const dep = total >= 200 ? 200 : Math.round(total * 0.3);
-            const rem = Math.max(0, total - dep);
-            nowEl.textContent = `${dep.toLocaleString('en-US')} ج.م (${method === 'instapay' ? 'InstaPay' : 'فودافون كاش'})`;
-            remEl.textContent = `${rem.toLocaleString('en-US')} ج.م`;
-          }
-        } else {
-          totEl.textContent = 'يُحدد حسب الفحص / الروشتة';
-          if (method === 'center') {
-            nowEl.textContent = '0 ج.م (الدفع بالمركز)';
-            remEl.textContent = 'كامل التكلفة بالمركز';
-          } else {
-            nowEl.textContent = `200 ج.م عربون (${method === 'instapay' ? 'InstaPay' : 'فودافون كاش'})`;
-            remEl.textContent = 'يُخصم من إجمالي الفحص';
-          }
-        }
-      }
-
-      document.querySelectorAll('.dep-method-btn').forEach(b => {
-        b.addEventListener('click', () => setTimeout(updateBetaDepositBreakdown, 20));
-      });
-      // Refresh breakdown periodically when Step 3 is visible
-      setInterval(() => {
-        const box = document.getElementById('almasaDepositBox');
-        if (box && !box.classList.contains('hidden') && box.offsetParent !== null) {
-          updateBetaDepositBreakdown();
-        }
-      }, 900);
-      updateBetaDepositBreakdown();
     })();
   </script>
 
