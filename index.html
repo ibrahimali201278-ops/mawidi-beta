@@ -40,7 +40,7 @@
     if (q.get('mode') || q.get('frame') || window.top !== window.self || screen.width < 700 || /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent)) return;
     q.set('frame', '1');
     window.stop();
-    document.documentElement.innerHTML = '<head><title>موعدي (Beta 15) | مركز الماسة للأشعة</title><style>html,body{margin:0;height:100%;background:#cfdff5}body{display:flex;justify-content:center}iframe{width:min(440px,100%);height:100%;border:0;background:#fff;box-shadow:0 0 40px rgba(22,48,90,.25)}</style></head><body><iframe title="موعدي" allow="clipboard-write; camera; web-share"></iframe></body>';
+    document.documentElement.innerHTML = '<head><title>موعدي (Beta 15.1) | مركز الماسة للأشعة</title><style>html,body{margin:0;height:100%;background:#cfdff5}body{display:flex;justify-content:center}iframe{width:min(440px,100%);height:100%;border:0;background:#fff;box-shadow:0 0 40px rgba(22,48,90,.25)}</style></head><body><iframe title="موعدي" allow="clipboard-write; camera; web-share"></iframe></body>';
     document.querySelector('iframe').src = location.pathname + '?' + q + location.hash;
   })();
   </script>
@@ -56,7 +56,7 @@
     #almasaDepositBox.dep-off { display: none !important; }
     body.mawidi-guest:not(.staff-mode) #homeLogoutBtn, body.mawidi-guest:not(.staff-mode) #patientLogoutBtn { display: none !important; }
 
-    /* Beta 15 */
+    /* Beta 15.1 */
     [class*="mw-"].hidden { display: none !important; }
     :root { --mw-navy: #16305a; --mw-line: #cfdcf0; --mw-soft: #f3f7fd; }
     body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=hidden]):not(.mw-raw), body select:not(.mw-raw), body textarea:not(.mw-raw) {
@@ -257,7 +257,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>موعدي (Beta 15) | مركز الماسة للأشعة</title>
+  <title>موعدي (Beta 15.1) | مركز الماسة للأشعة</title>
   <meta name="description" content="احجز فحصك بسهولة وتابع مواعيدك واكسب نقاط المكافآت في مركز الماسة للأشعة.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
@@ -19182,7 +19182,7 @@
 
       // v289: Embedded Warm Egyptian Male Voice Clips (Charon ar-EG, 100% consistent across Mobile & Desktop!)
       const LAZIZ_VOICE_CLIPS = {"welcome": "./assets/audio_03_712925ef0511.mp3", "howto": "./assets/audio_04_311102dfb581.mp3", "greeting": "./assets/audio_05_0316bc603f80.mp3", "price": "./assets/audio_06_01911e10256c.mp3", "hours": "./assets/audio_07_3a5bb9bdea9e.mp3", "prep": "./assets/audio_08_77938fc6f85a.mp3", "modalities": "./assets/audio_09_dc0ffca6663b.mp3", "norx": "./assets/audio_10_cdd05cd35a51.mp3", "mri": "./assets/audio_11_1ab8741a6046.mp3", "insurance_ok": "./assets/audio_12_6a06c6aa8dbd.mp3", "exam_ok": "./assets/audio_13_54d0fc90e613.mp3", "fallback": "./assets/audio_14_048217a2ebf3.mp3", "contrast_ask": "./assets/audio_15_c1ca2888efab.mp3", "side_ask": "./assets/audio_16_721b654de477.mp3", "symptoms": "./assets/audio_17_c2e4162cc1b4.mp3", "results": "./assets/audio_18_5ff17c4a2123.mp3", "payment": "./assets/audio_19_203398aff5df.mp3", "insurance_list": "./assets/audio_20_603e8736e2c7.mp3", "prep_us": "./assets/audio_21_f4045f2d77f2.mp3", "prep_ct": "./assets/audio_22_2ccfc0950790.mp3", "prep_mri": "./assets/audio_23_b43dae342038.mp3", "prep_xray": "./assets/audio_24_14acdb2ba556.mp3", "prep_general": "./assets/audio_25_da70eae9fc0f.mp3", "attendance": "./assets/audio_26_7a6622fa6c86.mp3", "prep_emg": "./assets/audio_27_01878186c5e5.mp3", "prep_eeg": "./assets/audio_28_b6cc9b84527b.mp3"};
-      const ZOMBA_VOICE_CLIPS = {}; // ردود لي لي مكتوبة لحد ما تتسجل بصوتها
+      const ZOMBA_VOICE_CLIPS = {"welcome": "./assets/audio_29_b6971352ea86.mp3", "howto": "./assets/audio_30_8b0f1914fd61.mp3", "greeting": "./assets/audio_31_1015462ea1b5.mp3", "price": "./assets/audio_32_bb639f9cb93a.mp3", "hours": "./assets/audio_33_04d821fde62a.mp3", "prep": "./assets/audio_34_dd8dae21869c.mp3", "modalities": "./assets/audio_35_c1b576a2239a.mp3", "norx": "./assets/audio_36_9f6fcce30ee8.mp3", "mri": "./assets/audio_37_1b877c6aa3aa.mp3", "insurance_ok": "./assets/audio_38_29402b4c7aa3.mp3", "exam_ok": "./assets/audio_39_955b16aa2f3b.mp3", "fallback": "./assets/audio_40_c543606232a4.mp3", "contrast_ask": "./assets/audio_41_82e522ae8f41.mp3", "side_ask": "./assets/audio_42_c7eb196242ec.mp3", "symptoms": "./assets/audio_43_232c4fbf85ea.mp3", "results": "./assets/audio_44_a20181b9782b.mp3", "payment": "./assets/audio_45_d030f4c56da4.mp3", "insurance_list": "./assets/audio_46_c781f88f28f2.mp3", "prep_us": "./assets/audio_47_04b62e0a54d7.mp3", "prep_ct": "./assets/audio_48_4a589b7d78c7.mp3", "prep_mri": "./assets/audio_49_379135291925.mp3", "prep_xray": "./assets/audio_50_948a76a35a01.mp3", "prep_general": "./assets/audio_51_f89844793d15.mp3", "attendance": "./assets/audio_52_79658f82ca72.mp3", "prep_emg": "./assets/audio_53_3a0ca0f32eea.mp3", "prep_eeg": "./assets/audio_54_d4e749d9ab00.mp3"};
       const SA_AVATARS = {
         laziz: "./assets/img_02_2e09be06b0c8.jpg",
         zomba: window.__LILI
@@ -19725,19 +19725,33 @@
       liliV.addEventListener('error', () => liliBox.classList.add('hidden', 'broken'));
       ['play', 'pause', 'ended'].forEach(k => liliV.addEventListener(k, () => liliBox.classList.toggle('play', !liliV.paused && !liliV.ended)));
       const liliStop = () => { clearTimeout(liliT); try { liliV.pause(); } catch (_) {} };
-      const liliPlay = (full) => {
+      const liliPlay = (full, hold) => {
         clearTimeout(liliT);
         if (liliBox.classList.contains('broken')) return;
         liliBox.classList.toggle('sm', !full);
         liliV.muted = !full || !ttsEnabled;
         try { liliV.currentTime = full ? 0 : 3; } catch (_) {}
         const p = liliV.play(); if (p && p.catch) p.catch(() => {});
-        if (!full) liliT = setTimeout(() => liliV.pause(), 3500);
+        if (!full && hold !== true) liliT = setTimeout(() => liliV.pause(), 3500);
       };
+      // طول ما الرد بيتقال: الحركة بتلف من غير صوت الفيديو
+      liliV.addEventListener('timeupdate', () => { if (liliV.muted && liliBox.classList.contains('sm') && liliV.currentTime > 9.2) liliV.currentTime = 3; });
       liliV.onclick = document.getElementById('liliAgain').onclick = () => { stopSpeaking(); liliPlay(true); };
 
       const playLazizClip = (clipKey) => {
-        if (activePersona === 'zomba') { stopSpeaking(); return liliPlay(clipKey === 'welcome'); }
+        if (activePersona === 'zomba') {
+          stopSpeaking();
+          // الترحيب بصوتها من الفيديو، وباقي الردود بالتسجيلات
+          if (clipKey === 'welcome' || clipKey === 'greeting') return liliPlay(true);
+          if (!ttsEnabled || !ZOMBA_VOICE_CLIPS[clipKey]) return liliPlay(false);
+          const a = new Audio(ZOMBA_VOICE_CLIPS[clipKey]);
+          a.preservesPitch = a.mozPreservesPitch = a.webkitPreservesPitch = false; a.playbackRate = 1.1;
+          __lazizAudioPlayer = a; liliPlay(false, true);
+          a.onended = () => { if (__lazizAudioPlayer === a) liliStop(); };
+          a.onerror = () => { if (__lazizAudioPlayer === a) { __lazizAudioPlayer = null; liliPlay(false); } };
+          const pr = a.play(); if (pr && pr.catch) pr.catch(() => a.onerror());
+          return;
+        }
         const bank = (activePersona === 'zomba') ? ZOMBA_VOICE_CLIPS : LAZIZ_VOICE_CLIPS;
         if (!ttsEnabled || !clipKey || !bank[clipKey]) return;
         stopSpeaking();
@@ -19901,7 +19915,7 @@
           const replyHtml = buildSmartReply(clean);
           appendBubble('bot', replyHtml);
           getActiveChat().html = msgBox.innerHTML;
-          if (sentPersona === 'zomba') { liliPlay(false); msgBox.scrollTop = msgBox.scrollHeight; }
+          if (sentPersona === 'zomba') { playLazizClip(__lazizNextClipKey === '__SILENT__' ? '' : __lazizNextClipKey || 'fallback'); msgBox.scrollTop = msgBox.scrollHeight; }
           else if (ttsEnabled || fromVoice) {
             if (__lazizNextClipKey === '__SILENT__') {
               if (typeof stopSpeaking === 'function') stopSpeaking();
@@ -23116,7 +23130,7 @@
   <!-- Floating Dismissible Beta Badge -->
   <div id="almasaBetaFloatingBadge" dir="rtl" class="fixed bottom-[82px] sm:bottom-4 left-3 z-[65] flex items-center gap-1.5 bg-white/92 text-[#1e3a8a] text-[11px] font-extrabold px-3 py-1.5 rounded-full shadow-[0_6px_18px_rgba(30,58,138,0.12)] border border-[#1e3a8a]/20 backdrop-blur-md">
     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-    <span>نسخة تجريبية Beta 15</span>
+    <span>نسخة تجريبية Beta 15.1</span>
     <button type="button" onclick="document.getElementById('almasaBetaFloatingBadge').remove()" class="mr-1 text-slate-400 hover:text-[#1e3a8a] leading-none" aria-label="إخفاء">✕</button>
   </div>
 
@@ -23796,7 +23810,7 @@
   </script>
 
   <script>
-  // Beta 15: جدول الأجهزة، لوحة الحجز، حجوزاتي اليومية، وسطور الدفع
+  // Beta 15.1: جدول الأجهزة، لوحة الحجز، حجوزاتي اليومية، وسطور الدفع
   (() => {
     const g = (id) => document.getElementById(id), MW = window.MW, A = () => window.__mwApp;
     const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -24327,7 +24341,7 @@
   })();
   </script>
 <style id="mw-beta14">
-    /* Beta 15 */
+    /* Beta 15.1 */
     @media (min-width: 1024px) {
       body.staff-mode :is([class*="text-[9"], [class*="text-[8"], [class*="text-[10"], [class*="text-[11"], [class*="text-[12"]), body.staff-merged-wizard :is([class*="text-[9"], [class*="text-[8"], [class*="text-[10"], [class*="text-[11"], [class*="text-[12"]) { font-size: 14px !important; line-height: 1.5 !important; }
       body.staff-mode .text-xs, body.staff-merged-wizard .text-xs { font-size: 14.5px !important; line-height: 1.55 !important; }
